@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T77 VECTOR Market — Combine deliveries, Pack, Route, Merge</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole grocery app from ../, in Nocturne type; no grid on the app screen */
+  #stage{background:#0B0B0E}
+  #stage .mk{position:absolute;left:0;top:0}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T77 VECTOR Market" data-url="veraetogrex-portfolio.github.io/vector-market/combine-deliveries">
+<section class="mk" aria-label="VECTOR Market" data-live>
+<img class="mk-bg" src="../assets/kitchen.jpg" alt="" draggable="false">
+<div class="mk-tint"></div>
+<div class="mk-shell">
+<aside class="mk-side">
+<div class="mk-brand"><span class="mk-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l8 13 8-13"></path><path d="M8.5 6 12 12l3.5-6"></path></svg></span><span><b>VECTOR</b><i>Market</i></span></div>
+<nav class="mk-nav" aria-label="Sections">
+<a class="mk-nav-b" href="#shop" data-nav="shop" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"></path></svg><span>Shop</span></a>
+<a class="mk-nav-b" href="#basket" data-nav="basket"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5h17l-1.8 9a2 2 0 0 1-2 1.5H7.3a2 2 0 0 1-2-1.5zM8 9.5 11 4M16 9.5 13 4M9.5 13.5v3M14.5 13.5v3"></path></svg><span>Basket</span><em>4</em></a>
+<a class="mk-nav-b" href="#delivery" data-nav="delivery"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v10H3zM14 9.5h4l3 3.5v3.5h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg><span>Delivery</span></a>
+<a class="mk-nav-b" href="#orders" data-nav="orders"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3zM9 8h6M9 11.5h6M9 15h3.5"></path></svg><span>Orders</span><em class="is-or">1</em></a>
+</nav>
+<div class="mk-side-sec">
+<p class="mk-side-h">Account</p>
+<button class="mk-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"></path></svg><span>Favourites</span><em>18</em></button>
+<button class="mk-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"></rect><path d="M3 9h18M12 9v11M12 9S10.5 4.5 8 4.5a2 2 0 0 0 0 4.5M12 9s1.5-4.5 4-4.5a2 2 0 0 1 0 4.5"></path></svg><span>Store credit</span><em>$5.00</em></button>
+<button class="mk-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg><span>Addresses</span><em>2</em></button>
+</div>
+<div class="mk-side-card"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"></circle><circle cx="18" cy="16.5" r="3.5"></circle><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h3M14 6h2.5"></path></svg>Order #1842</b><i>Dana is packing <span data-packing>8 items</span><br>Open for additions until 16:15</i><em>Arrives 16:30–17:30</em></div>
+<div class="mk-side-foot"><button class="mk-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg><span>Settings</span></button></div>
+</aside>
+<main class="mk-main">
+<header class="mk-top">
+<span class="mk-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search 2,400 groceries</span></span>
+<span class="mk-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>Deliver to <b>42 Linden Row</b></span>
+<span class="mk-time">Tue, Dec 15 · 16:05</span>
+<button class="mk-bell" aria-label="Alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><i></i></button>
+<span class="mk-me"><img class="mk-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"><span><b>Mina Park</b><i>Member since 2024</i></span></span>
+</header>
+<div class="mk-views">
+<section class="mk-view" aria-label="Shop" data-v="shop">
+<div class="mk-vh"><div><h1>Fresh today, Mina</h1><p>VECTOR Market Linden · 36 items in today · delivery from 16:30</p></div>
+<div class="mk-filters"><span class="is-on">All</span><span>Bakery</span><span>Fruit & veg</span><span>Dairy</span></div></div>
+<div class="mk-card mk-cats">
+<div class="mk-ch"><div><h2>Aisles</h2></div></div>
+<div class="mk-catlist">
+<button class="mk-cat is-cur"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"></path></svg><span>Fresh today</span><em>36</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a4 4 0 0 1-1-7.5C7 2 17 2 20 3.5A4 4 0 0 1 19 11v8.5H5z"></path></svg><span>Bakery</span><em>48</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5c-2-1.8-7-1.5-7 4 0 4 3 8.5 5 8.5 1 0 1.3-.6 2-.6s1 .6 2 .6c2 0 5-4.5 5-8.5 0-5.5-5-5.8-7-4zM12 7.5c0-2 1-3.5 3-4"></path></svg><span>Fruit & veg</span><em>126</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.3 0 6 5.2 6 9.5a6 6 0 0 1-12 0c0-4.3 2.7-9.5 6-9.5z"></path></svg><span>Dairy & eggs</span><em>64</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h8v3H8zM7 6.5h10l1 2v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-10zM6.5 12h11"></path></svg><span>Pantry</span><em>210</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 12h-9zM8 8l1-4.5h6l1 4.5M5 8h14"></path></svg><span>Drinks</span><em>98</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"></path></svg><span>Frozen</span><em>72</em></button>
+<button class="mk-cat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8zM8 8.5h.5"></path></svg><span>Deals</span><em>24</em></button>
+</div>
+</div>
+<div class="mk-show">
+<div class="mk-grid">
+<article class="mk-tile" data-tile="avocado"><div class="ph"><img class="mk-photo" src="../assets/avocados.jpg" alt="Hass avocados" draggable="false"></div><div class="mk-tile-b"><b>Hass avocados</b><small>2 pcs · ripe today</small></div><div class="mk-tile-f"><span class="mk-price">$3.80</span><button class="mk-add" data-add="avocado"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div></article>
+<article class="mk-tile" data-tile="tomato"><div class="ph"><img class="mk-photo" src="../assets/tomatoes.jpg" alt="Vine tomatoes" draggable="false"></div><div class="mk-tile-b"><b>Vine tomatoes</b><small>500 g · on the vine</small></div><div class="mk-tile-f"><span class="mk-price">$3.40</span><button class="mk-add" data-add="tomato"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div></article>
+<article class="mk-tile is-in" data-tile="bread"><div class="ph"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"><span class="mk-badge">Baked today</span></div><div class="mk-tile-b"><b>Sourdough</b><small>800 g loaf · baked 6:00</small></div><div class="mk-tile-f"><span class="mk-price">$4.20</span><span class="mk-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Added</span></div></article>
+<article class="mk-tile is-in" data-tile="eggs"><div class="ph"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></div><div class="mk-tile-b"><b>Free-range eggs</b><small>6 pcs · size L</small></div><div class="mk-tile-f"><span class="mk-price">$6.20</span><span class="mk-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Added</span></div></article>
+<article class="mk-tile is-in" data-tile="berries"><div class="ph"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"><span class="mk-badge">−10%</span></div><div class="mk-tile-b"><b>Strawberries</b><small>400 g punnet</small></div><div class="mk-tile-f"><span class="mk-price">$7.40</span><span class="mk-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Added</span></div></article>
+<article class="mk-tile is-in" data-tile="oil"><div class="ph"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></div><div class="mk-tile-b"><b>Olive oil</b><small>Extra virgin · 750 ml</small></div><div class="mk-tile-f"><span class="mk-price">$11.20</span><span class="mk-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Added</span></div></article>
+</div>
+<div class="mk-card mk-recs">
+<div class="mk-ch"><div><h2>Goes with your basket</h2><p>Picked from your last 4 orders</p></div></div>
+<div class="mk-reclist">
+<div class="mk-rec"><span class="th"><img class="mk-photo" src="../assets/cheese.jpg" alt="Aged cheddar" draggable="false"></span><span><b>Aged cheddar</b><small>200 g · 18 months</small></span><em>$5.60</em><button class="mk-plus" aria-label="Add Aged cheddar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="mk-rec"><span class="th"><img class="mk-photo" src="../assets/pasta.jpg" alt="Rigatoni" draggable="false"></span><span><b>Rigatoni</b><small>500 g</small></span><em>$2.30</em><button class="mk-plus" aria-label="Add Rigatoni"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="mk-rec"><span class="th"><img class="mk-photo" src="../assets/lemons.jpg" alt="Lemons" draggable="false"></span><span><b>Lemons</b><small>3 pcs</small></span><em>$2.40</em><button class="mk-plus" aria-label="Add Lemons"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+<div class="mk-rec"><span class="th"><img class="mk-photo" src="../assets/yogurt.jpg" alt="Greek yogurt" draggable="false"></span><span><b>Greek yogurt</b><small>500 g · 10% fat</small></span><em>$2.90</em><button class="mk-plus" aria-label="Add Greek yogurt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div>
+</div>
+</div>
+</div>
+<aside class="mk-card mk-deliv" data-deliv>
+<div class="mk-ch"><div><h2>Your deliveries today</h2><p>Add to #1842 until 16:15</p></div><span class="mk-count" data-dcount>2 deliveries · $7.00</span></div>
+<div class="mk-mapcard mk-dmap">
+<svg class="mk-map-svg" viewBox="60 50 680 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map from VECTOR Market Linden to 42 Linden Row: two couriers on two routes">
+<defs><pattern id="mk-blk" width="85" height="65" patternUnits="userSpaceOnUse"><rect class="mk-blk-r" x="7" y="7" width="71" height="51" rx="6"></rect></pattern></defs>
+<rect class="mk-land" x="-300" y="-300" width="1400" height="1100"></rect>
+<rect x="-85" y="-65" width="1100" height="800" fill="url(#mk-blk)"></rect>
+<rect class="mk-park" x="490" y="270" width="150" height="90" rx="10"></rect>
+<g class="mk-roads"><path d="M-60 380 H900"></path><path d="M-60 250 H900"></path><path d="M-60 130 H900"></path><path d="M170 -60 V600"></path><path d="M300 -60 V600"></path><path d="M470 -60 V600"></path><path d="M650 -60 V600"></path></g>
+<text class="mk-road-l" x="190" y="404">MARKET ST</text><text class="mk-road-l" x="528" y="120">LINDEN ROW</text><text class="mk-road-l" transform="translate(494 330) rotate(-90)">ELM AVE</text><text class="mk-road-l" transform="translate(156 330) rotate(-90)">STATION RD</text>
+<text class="mk-park-l" x="565" y="320" text-anchor="middle">Linden Park</text>
+<path class="mk-route-casing" d="M170 380 H470 V130 H650"></path><path class="mk-route" d="M170 380 H470 V130 H650" data-route-a></path>
+<path class="mk-route-casing" d="M170 380 V130 H650" pathLength="1" data-route-bc></path><path class="mk-route is-b" d="M170 380 V130 H650" pathLength="1" data-route-b></path>
+<g class="mk-place" transform="translate(170 380) scale(1.75)"><rect x="-17" y="-17" width="34" height="34" rx="11"></rect><g transform="translate(-9 -9) scale(.75)" fill="none" stroke-width="2.2"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"></path></g><g class="mk-mlab is-ink"><rect x="-66.9" y="22" width="133.8" height="26" rx="8"></rect><text x="-55.9" y="40">VECTOR Market</text></g></g>
+<g class="mk-place" transform="translate(650 130) scale(1.75)"><rect x="-17" y="-17" width="34" height="34" rx="11"></rect><g transform="translate(-9 -9) scale(.75)" fill="none" stroke-width="2.2"><path d="M4 11 12 4l8 7v9h-5v-6h-6v6H4z"></path></g><g class="mk-mlab is-ink"><rect x="-66.9" y="-48" width="133.8" height="26" rx="8"></rect><text x="-55.9" y="-30">42 Linden Row</text></g></g>
+<g class="mk-courier-m is-a" transform="translate(380 380) scale(1.75)" data-courier-a><circle class="halo" r="24"></circle><circle class="dot" r="13"></circle><g transform="translate(-8 -8) scale(.66)" fill="none" stroke-width="2.4"><circle cx="6" cy="16.5" r="3.5"></circle><circle cx="18" cy="16.5" r="3.5"></circle><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h3M14 6h2.5"></path></g><rect class="mk-bagchip" x="14" y="-27" width="12" height="14" rx="3"></rect><rect class="mk-bagchip mk-extra" x="29" y="-27" width="12" height="14" rx="3" data-extra></rect><g class="mk-mlab"><rect x="12" y="8" width="110.4" height="26" rx="8"></rect><text x="21" y="26">Sam · 16:30</text></g></g>
+<g class="mk-courier-m is-b" transform="translate(170 230) scale(1.75)" data-courier-b><circle class="halo" r="24"></circle><circle class="dot" r="13"></circle><g transform="translate(-8 -8) scale(.66)" fill="none" stroke-width="2.4"><circle cx="6" cy="16.5" r="3.5"></circle><circle cx="18" cy="16.5" r="3.5"></circle><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h3M14 6h2.5"></path></g><rect class="mk-bagchip" x="14" y="-27" width="12" height="14" rx="3"></rect><g class="mk-mlab"><rect x="12" y="8" width="110.4" height="26" rx="8"></rect><text x="21" y="26">Leo · 19:00</text></g></g>
+</svg>
+</div>
+<div class="mk-drows">
+<div class="mk-drow is-a"><i class="k"></i><span><b data-ra-name>#1842 · Sam</b><small data-ra-sub>8 items · packing now</small></span><em>16:30</em><strong>$3.50</strong></div>
+<div class="mk-drow is-b" data-drow-b><i class="k"></i><span><b>New basket · Leo</b><small data-rb-sub>4 items · separate trip</small></span><em>19:00</em><strong data-rb-fee>$3.50</strong></div>
+</div>
+<div class="mk-newb"><span class="mk-thumbs"><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span></span><span><b>New basket</b><small>4 items · $29.00</small></span></div>
+<button class="mk-btn" data-combine><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M18 4v5a4 4 0 0 1-4 4"></path><path d="m15 17 3 3 3-3"></path></svg>Combine deliveries</button><span class="mk-done-btn" data-combined><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Combined · you save $3.50</span>
+</aside>
+</section>
+<section class="mk-view" aria-label="Basket" data-v="basket">
+<div class="mk-vh"><div><h1>Your basket</h1><p>4 items · joins order #1842 · one delivery at 16:30</p></div><span class="mk-count is-soft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M18 4v5a4 4 0 0 1-4 4"></path><path d="m15 17 3 3 3-3"></path></svg>Combined with #1842</span></div>
+<div class="mk-col">
+<div class="mk-card mk-blist">
+<div class="mk-ch"><div><h2>New basket</h2><p>Added after order #1842 was placed</p></div><span class="mk-count" data-bsum>$29.00</span></div>
+<div class="mk-brow" data-brow="bread"><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span class="nm"><b>Sourdough</b><small>800 g loaf · baked 6:00</small></span><span class="mk-pk">Separate trip</span><span class="mk-pk is-done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>In bag 2</span><em>$4.20</em></div>
+<div class="mk-brow" data-brow="eggs"><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span class="nm"><b>Free-range eggs</b><small>6 pcs · size L</small></span><span class="mk-pk">Separate trip</span><span class="mk-pk is-done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>In bag 2</span><em>$6.20</em></div>
+<div class="mk-brow" data-brow="berries"><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span class="nm"><b>Strawberries</b><small>400 g punnet</small></span><span class="mk-pk">Separate trip</span><span class="mk-pk is-done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>In bag 2</span><em>$7.40</em></div>
+<div class="mk-brow" data-brow="oil"><span class="th"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span><span class="nm"><b>Olive oil</b><small>Extra virgin · 750 ml</small></span><span class="mk-pk">Separate trip</span><span class="mk-pk is-done"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>In bag 2</span><em>$11.20</em></div>
+</div>
+<div class="mk-card mk-picker">
+<img src="../assets/picker-dana.jpg" alt="Dana, picker" draggable="false"><span><b>Dana is packing #1842</b><small>Linden store · bag 2 open on the counter</small></span><em>Seals at 16:15</em>
+</div>
+</div>
+<div class="mk-card mk-packing">
+<div class="mk-ch"><div><h2>Packing preview · #1842</h2><p>Top view of both bags · heavy items at the bottom</p></div><span class="mk-count" data-ocount>8 items · 2 bags</span></div>
+<div class="mk-bags">
+<div class="mk-bag"><div class="mk-bag-h"><b>Bag 1</b><em data-bagcount>5 items</em></div><div class="mk-bag-in"><span class="mk-bi" data-bi="avocado"><img class="mk-photo" src="../assets/avocados.jpg" alt="Hass avocados" draggable="false"></span><span class="mk-bi" data-bi="oat"><img class="mk-photo" src="../assets/oat-barista.jpg" alt="Oat milk barista" draggable="false"></span><span class="mk-bi" data-bi="tomato"><img class="mk-photo" src="../assets/tomatoes.jpg" alt="Vine tomatoes" draggable="false"></span><span class="mk-bi" data-bi="yogurt"><img class="mk-photo" src="../assets/yogurt.jpg" alt="Greek yogurt" draggable="false"></span><span class="mk-bi" data-bi="lemons"><img class="mk-photo" src="../assets/lemons.jpg" alt="Lemons" draggable="false"></span></div></div>
+<div class="mk-bag is-two" data-bag2><div class="mk-bag-h"><b>Bag 2</b><em data-bagcount>3 items</em></div><div class="mk-bag-in"><span class="mk-bi" data-bi="cheese"><img class="mk-photo" src="../assets/cheese.jpg" alt="Aged cheddar" draggable="false"></span><span class="mk-bi" data-bi="bananas"><img class="mk-photo" src="../assets/bananas.jpg" alt="Bananas" draggable="false"></span><span class="mk-bi" data-bi="pasta"><img class="mk-photo" src="../assets/pasta.jpg" alt="Rigatoni" draggable="false"></span><span class="mk-bi is-slot" data-slot="bread"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span class="mk-bi is-slot" data-slot="eggs"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span class="mk-bi is-slot" data-slot="berries"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span class="mk-bi is-slot" data-slot="oil"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span></div></div>
+</div>
+<div class="mk-pack-f"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>Bag 2 <b data-bag2n>3 items · room for 4</b></span><button class="mk-btn" data-pack><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8"></path></svg>Pack with #1842</button><span class="mk-done-btn" data-packed><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Packed with #1842</span></div>
+</div>
+</section>
+<section class="mk-view" aria-label="Delivery" data-v="delivery">
+<div class="mk-vh"><div><h1>Delivery</h1><p>Today, Tuesday 15 December · 16:30–17:30 · 42 Linden Row</p></div><span class="mk-count is-soft"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16.5" r="3.5"></circle><circle cx="18" cy="16.5" r="3.5"></circle><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h3M14 6h2.5"></path></svg>1 courier · 2 bags</span></div>
+<div class="mk-col">
+<div class="mk-card mk-who">
+<img src="../assets/courier-sam.jpg" alt="Sam, courier" draggable="false"><span><b>Sam · your courier</b><small>E-bike · 4.98 · carries both bags</small></span>
+</div>
+<div class="mk-card mk-wins">
+<div class="mk-win is-on"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><b>16:30–17:30</b></span><small>#1842 + new basket</small><em>$3.50</em></div>
+<div class="mk-win is-off"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><b>19:00–20:00</b></span><small>Second trip · cancelled</small><em><s>$3.50</s></em></div>
+</div>
+<div class="mk-card mk-contents">
+<div class="mk-ch"><div><h2>In the bags</h2><p>12 items · bag 1 and bag 2</p></div></div>
+<div class="mk-thumbgrid"><span class="th"><img class="mk-photo" src="../assets/avocados.jpg" alt="Hass avocados" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/oat-barista.jpg" alt="Oat milk barista" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/tomatoes.jpg" alt="Vine tomatoes" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/yogurt.jpg" alt="Greek yogurt" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/lemons.jpg" alt="Lemons" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/cheese.jpg" alt="Aged cheddar" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/bananas.jpg" alt="Bananas" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/pasta.jpg" alt="Rigatoni" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span></div>
+</div>
+</div>
+<div class="mk-card mk-mapcard mk-bigmap">
+<svg class="mk-map-svg" viewBox="30 -10 740 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Delivery route from VECTOR Market Linden to 42 Linden Row: Sam waits at the store with two bags">
+<defs><pattern id="mk-blk" width="85" height="65" patternUnits="userSpaceOnUse"><rect class="mk-blk-r" x="7" y="7" width="71" height="51" rx="6"></rect></pattern></defs>
+<rect class="mk-land" x="-300" y="-300" width="1400" height="1100"></rect>
+<rect x="-85" y="-65" width="1100" height="800" fill="url(#mk-blk)"></rect>
+<rect class="mk-park" x="490" y="270" width="150" height="90" rx="10"></rect>
+<g class="mk-roads"><path d="M-60 380 H900"></path><path d="M-60 250 H900"></path><path d="M-60 130 H900"></path><path d="M170 -60 V600"></path><path d="M300 -60 V600"></path><path d="M470 -60 V600"></path><path d="M650 -60 V600"></path></g>
+<text class="mk-road-l" x="190" y="404">MARKET ST</text><text class="mk-road-l" x="528" y="120">LINDEN ROW</text><text class="mk-road-l" transform="translate(494 330) rotate(-90)">ELM AVE</text><text class="mk-road-l" transform="translate(156 330) rotate(-90)">STATION RD</text>
+<text class="mk-park-l" x="565" y="320" text-anchor="middle">Linden Park</text>
+<path class="mk-route-plan" d="M170 380 H470 V130 H650"></path><path class="mk-route-casing" d="M170 380 H470 V130 H650" pathLength="1" data-route-draw></path><path class="mk-route" d="M170 380 H470 V130 H650" pathLength="1" data-route-draw></path>
+<g class="mk-place" transform="translate(170 380) scale(1.35)"><rect x="-17" y="-17" width="34" height="34" rx="11"></rect><g transform="translate(-9 -9) scale(.75)" fill="none" stroke-width="2.2"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 20v-5h4v5"></path></g><g class="mk-mlab is-ink"><rect x="-66.9" y="22" width="133.8" height="26" rx="8"></rect><text x="-55.9" y="40">VECTOR Market</text></g></g>
+<g class="mk-place" transform="translate(650 130) scale(1.35)"><rect x="-17" y="-17" width="34" height="34" rx="11"></rect><g transform="translate(-9 -9) scale(.75)" fill="none" stroke-width="2.2"><path d="M4 11 12 4l8 7v9h-5v-6h-6v6H4z"></path></g><g class="mk-mlab is-ink"><rect x="-66.9" y="-48" width="133.8" height="26" rx="8"></rect><text x="-55.9" y="-30">42 Linden Row</text></g></g>
+<g class="mk-courier-m is-a" transform="translate(320 380) scale(1.35)" data-courier-d><circle class="halo" r="24"></circle><circle class="dot" r="13"></circle><g transform="translate(-8 -8) scale(.66)" fill="none" stroke-width="2.4"><circle cx="6" cy="16.5" r="3.5"></circle><circle cx="18" cy="16.5" r="3.5"></circle><path d="M6 16.5 9.5 9h6l2.5 7.5M9.5 9 12 16.5h3M14 6h2.5"></path></g><rect class="mk-bagchip" x="14" y="-27" width="12" height="14" rx="3"></rect><rect class="mk-bagchip" x="29" y="-27" width="12" height="14" rx="3"></rect><g class="mk-mlab"><rect x="12" y="8" width="118.8" height="26" rx="8"></rect><text x="21" y="26">Sam · 2 bags</text></g></g>
+</svg>
+<span class="mk-mapchip" style="left: 14px; top: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg><b>Preview</b> · Sam leaves at 16:18</span>
+<div class="mk-routebar" data-bar="go"><div class="mk-big-t">16:30</div><p><b>One courier, both bags</b><br>Leaves Linden store at 16:18 · 1.4 km</p><button class="mk-btn" data-preview><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Preview route</button></div>
+<div class="mk-routebar is-home" data-bar="home"><div class="mk-big-t">16:30</div><p><b>Arriving together</b><br>Sam · 2 bags · 12 items · 1.4 km</p><span class="mk-done-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Route previewed</span></div>
+</div>
+</section>
+<section class="mk-view" aria-label="Orders" data-v="orders">
+<div class="mk-vh"><div><h1>Orders</h1><p>December · 3 orders · <span data-month>$106.80</span></p></div><span class="mk-tabs"><span class="is-on">Active 1</span><span>Past 12</span></span></div>
+<div class="mk-col">
+<div class="mk-card mk-hist">
+<div class="mk-ch"><div><h2>History</h2></div></div>
+<button class="mk-hrow is-cur"><span><b>Order #1842</b><small data-h-sub>Today · 15:10 · 8 items</small></span><em data-h-tot>$28.70</em><span class="mk-st is-or">Packing</span></button>
+<button class="mk-hrow"><span><b>Order #1790</b><small>Fri, Dec 11 · 11 items</small></span><em>$41.30</em><span class="mk-st">Delivered</span></button>
+<button class="mk-hrow"><span><b>Order #1755</b><small>Sun, Dec 6 · 9 items</small></span><em>$36.80</em><span class="mk-st">Delivered</span></button>
+<button class="mk-hrow"><span><b>Order #1712</b><small>Sat, Nov 29 · 6 items</small></span><em>$22.40</em><span class="mk-st">Delivered</span></button>
+</div>
+<div class="mk-card mk-people">
+<div class="mk-person"><img src="../assets/picker-dana.jpg" alt="Dana, picker" draggable="false"><span><b>Dana</b><small>Packing · 2 bags</small></span></div>
+<div class="mk-person"><img src="../assets/courier-sam.jpg" alt="Sam, courier" draggable="false"><span><b>Sam</b><small>Picks up 16:18</small></span></div>
+</div>
+</div>
+<div class="mk-card mk-order" data-order>
+<div class="mk-ohead"><div><h2>Order #1842</h2><p>Placed today at 15:10 · VECTOR Market Linden · 42 Linden Row</p></div><span class="mk-st is-or">Packing</span><button class="mk-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8z"></path></svg>Help</button></div>
+<div class="mk-receipts">
+<div class="mk-rv" data-rv="two">
+<div class="mk-receipt" data-receipt-a>
+<div class="mk-rh"><b>Order #1842</b><small>Placed 15:10 · 8 items</small></div>
+<ul class="mk-rl"><li class="" data-rl="avocado"><span class="th"><img class="mk-photo" src="../assets/avocados.jpg" alt="Hass avocados" draggable="false"></span><span>Hass avocados</span><em>$3.80</em></li><li class="" data-rl="oat"><span class="th"><img class="mk-photo" src="../assets/oat-barista.jpg" alt="Oat milk barista" draggable="false"></span><span>Oat milk barista</span><em>$2.90</em></li><li class="" data-rl="tomato"><span class="th"><img class="mk-photo" src="../assets/tomatoes.jpg" alt="Vine tomatoes" draggable="false"></span><span>Vine tomatoes</span><em>$3.40</em></li><li class="" data-rl="yogurt"><span class="th"><img class="mk-photo" src="../assets/yogurt.jpg" alt="Greek yogurt" draggable="false"></span><span>Greek yogurt</span><em>$2.90</em></li><li class="" data-rl="lemons"><span class="th"><img class="mk-photo" src="../assets/lemons.jpg" alt="Lemons" draggable="false"></span><span>Lemons</span><em>$2.40</em></li><li class="" data-rl="cheese"><span class="th"><img class="mk-photo" src="../assets/cheese.jpg" alt="Aged cheddar" draggable="false"></span><span>Aged cheddar</span><em>$5.60</em></li><li class="" data-rl="bananas"><span class="th"><img class="mk-photo" src="../assets/bananas.jpg" alt="Bananas" draggable="false"></span><span>Bananas</span><em>$1.90</em></li><li class="" data-rl="pasta"><span class="th"><img class="mk-photo" src="../assets/pasta.jpg" alt="Rigatoni" draggable="false"></span><span>Rigatoni</span><em>$2.30</em></li></ul>
+<dl class="mk-rt"><div><dt>Items</dt><dd>$25.20</dd></div><div><dt>Delivery · 16:30</dt><dd>$3.50</dd></div><div class="is-tot"><dt>Total</dt><dd>$28.70</dd></div></dl>
+</div>
+<div class="mk-receipt" data-receipt-b>
+<div class="mk-rh"><b>New basket</b><small>16:06 · 4 items</small></div>
+<ul class="mk-rl"><li class="" data-rl="bread"><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span>Sourdough</span><em>$4.20</em></li><li class="" data-rl="eggs"><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span>Free-range eggs</span><em>$6.20</em></li><li class="" data-rl="berries"><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span>Strawberries</span><em>$7.40</em></li><li class="" data-rl="oil"><span class="th"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span><span>Olive oil</span><em>$11.20</em></li></ul>
+<dl class="mk-rt"><div><dt>Items</dt><dd>$29.00</dd></div><div class="is-fee"><dt>Delivery · 19:00</dt><dd>$3.50</dd></div><div class="is-tot"><dt>Total</dt><dd>$32.50</dd></div></dl>
+</div>
+<div class="mk-mergebar"><span>Two receipts · <b>$61.20</b></span><button class="mk-btn" data-merge><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M18 4v5a4 4 0 0 1-4 4"></path><path d="m15 17 3 3 3-3"></path></svg>Confirm merge</button></div>
+</div>
+<div class="mk-rv" data-rv="merged">
+<div class="mk-receipt is-one" data-receipt-a>
+<div class="mk-rh"><b>VECTOR Market Linden</b><small>Order #1842 · 15:10 + 16:06</small></div>
+<ul class="mk-rl is-two-col"><li class="" data-rl="avocado"><span class="th"><img class="mk-photo" src="../assets/avocados.jpg" alt="Hass avocados" draggable="false"></span><span>Hass avocados</span><em>$3.80</em></li><li class="" data-rl="oat"><span class="th"><img class="mk-photo" src="../assets/oat-barista.jpg" alt="Oat milk barista" draggable="false"></span><span>Oat milk barista</span><em>$2.90</em></li><li class="" data-rl="tomato"><span class="th"><img class="mk-photo" src="../assets/tomatoes.jpg" alt="Vine tomatoes" draggable="false"></span><span>Vine tomatoes</span><em>$3.40</em></li><li class="" data-rl="yogurt"><span class="th"><img class="mk-photo" src="../assets/yogurt.jpg" alt="Greek yogurt" draggable="false"></span><span>Greek yogurt</span><em>$2.90</em></li><li class="" data-rl="lemons"><span class="th"><img class="mk-photo" src="../assets/lemons.jpg" alt="Lemons" draggable="false"></span><span>Lemons</span><em>$2.40</em></li><li class="" data-rl="cheese"><span class="th"><img class="mk-photo" src="../assets/cheese.jpg" alt="Aged cheddar" draggable="false"></span><span>Aged cheddar</span><em>$5.60</em></li><li class="" data-rl="bananas"><span class="th"><img class="mk-photo" src="../assets/bananas.jpg" alt="Bananas" draggable="false"></span><span>Bananas</span><em>$1.90</em></li><li class="" data-rl="pasta"><span class="th"><img class="mk-photo" src="../assets/pasta.jpg" alt="Rigatoni" draggable="false"></span><span>Rigatoni</span><em>$2.30</em></li><li class="is-new" data-rl="bread"><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span>Sourdough</span><em>$4.20</em></li><li class="is-new" data-rl="eggs"><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span><span>Free-range eggs</span><em>$6.20</em></li><li class="is-new" data-rl="berries"><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span>Strawberries</span><em>$7.40</em></li><li class="is-new" data-rl="oil"><span class="th"><img class="mk-photo" src="../assets/olive-oil.jpg" alt="Olive oil" draggable="false"></span><span>Olive oil</span><em>$11.20</em></li></ul>
+<dl class="mk-rt"><div><dt>Items (12)</dt><dd>$54.20</dd></div><div><dt>Delivery · 16:30–17:30</dt><dd>$3.50</dd></div><div class="is-tot"><dt>Total</dt><dd>$57.70<s>$61.20</s></dd></div></dl>
+</div>
+<div class="mk-result" data-result>
+<p class="mk-res-big">12 items · 2 bags · 1 delivery</p>
+<p class="mk-res-sub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v10H3zM14 9.5h4l3 3.5v3.5h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17.5" cy="17.5" r="1.8"></circle></svg>Arriving together at 16:30</p>
+<div class="mk-res-photos"><span class="th"><img class="mk-photo" src="../assets/sourdough.jpg" alt="Sourdough" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/strawberries.jpg" alt="Strawberries" draggable="false"></span><span class="th"><img class="mk-photo" src="../assets/eggs.jpg" alt="Free-range eggs" draggable="false"></span></div>
+<p class="mk-res-save">You saved <b>$3.50</b></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+// T77 VECTOR Market — the demo of the reel stage (T77MarketOverview.html). Clicks on the VECTOR grid of the brief r2:
+// Combine deliveries 53, Basket 194, Pack with #1842 300, Delivery 406, Preview route 512, Orders 618, Confirm merge 724, Shop 829; frames 882–899 equal frame 0.
+// Between the clicks the hand reads what just changed. The press lands 70 ms before the frame. Camera keys live in _reels/T77/reel.json.
+const app = document.querySelector('.mk').mk;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 620], OUT_END = [1478, 330];   // the hand comes in from the right edge and leaves the same way: frame 0 and the tail have no cursor
+const F = f => Math.round(f * 1000 / 60);
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0
+    const to = async (target, f1, arc = .05) => s.move(typeof target === 'string' ? at(target) : target, Math.max(60, F(f1) - (performance.now() - t0)), { arc });
+    const click = async (target, f, arc = .06) => { await to(target, f - 4.2, arc); await s.click(null, { hold: 70 }); };
+    s.cursor.set(...OUT_IN);
+    await s.until(t0, F(8));
+    await click('[data-combine]', 53, .06);                              // frame 53: Leo's trip retracts, his bag lands on Sam, $7.00 → $3.50
+    await to(at('[data-dcount]', 0, 18), 100, .04);                      // reads 1 delivery · $3.50
+    await to(at('[data-drow-b]', 40, 0), 140, .04);                      // the struck-out 19:00 trip
+    await click('[data-nav="basket"]', 194, .07);                        // frame 194: Basket — the new groceries and both bags of #1842
+    await to(at('[data-slot="bread"]', 0, 0), 240, .04);                 // the dashed places in bag 2
+    await click('[data-pack]', 300, .05);                                // frame 300: bread, eggs, strawberries, olive oil fly into bag 2
+    await to(at('[data-slot="oil"]', 30, 10), 350, .04);                 // follows the last one landing
+    await to(at('[data-bag2n]', 20, 4), 376, .04);                       // 3 → 7 items
+    await click('[data-nav="delivery"]', 406, .06);                      // frame 406: Delivery — Sam at the store with two bags
+    await to(at('[data-courier-d]', 20, 30), 460, .04);
+    await click('[data-preview]', 512, .05);                             // frame 512: Sam rides to the door, the line draws behind him
+    await to(at('.mk-bigmap', 60, -40), 600, .03);                       // drifts with Sam towards Linden Row
+    await click('[data-nav="orders"]', 618, .06);                        // frame 618: Orders — #1842 and two receipts
+    await to(at('[data-receipt-b] .mk-rh', 0, 10), 680, .04);
+    await click('[data-merge]', 724, .05);                               // frame 724: the second receipt slides into #1842, 12 items · 2 bags · 1 delivery
+    await to(at('[data-result]', 0, 30), 770, .04);                      // reads the result
+    await click('[data-nav="shop"]', 829, .07);                          // frame 829: Shop — two deliveries again
+    await to(OUT_END, 872, .04);                                         // out by frame 872, the camera is home by 882: frames 882–899 are frame 0
+    s.cursor.hide();
+    await s.until(t0, F(900));
+  },
+});
+</script>
+</body>
+</html>
